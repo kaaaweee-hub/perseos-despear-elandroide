@@ -100,3 +100,23 @@ class ADB:
             raise ValueError("Estado original inválido")
         args = ["pm", action, "--user", "0", package]
         return self.shell(*args)
+
+    def system_packages(self) -> set[str]:
+        raw = self.shell("pm", "list", "packages", "-s", "--user", "0")
+        return {line.removeprefix("package:").strip() for line in raw.splitlines() if line.startswith("package:")}
+
+    def enabled_setting(self, package: str) -> int:
+        if not PACKAGE_RE.fullmatch(package):
+            raise ValueError("Nombre de paquete inválido")
+        raw = self.shell("dumpsys", "package", package)
+        matches = re.findall(r"(?m)^\s*User 0:.*?\benabled=(\d+)\b", raw)
+        if len(matches) != 1:
+            raise AdbError("Estado original indeterminado")
+        return int(matches[0])
+
+    def restore_setting(self, package: str, original: int) -> None:
+        if not PACKAGE_RE.fullmatch(package) or type(original) is not int or original not in (0, 1):
+            raise ValueError("Estado original no admitido")
+        self.shell("pm", "default-state" if original == 0 else "enable", "--user", "0", package)
+        if self.enabled_setting(package) != original or self.package_state(package) != "enabled":
+            raise AdbError("Android no confirmó la restauración exacta")
