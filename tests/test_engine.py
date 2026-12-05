@@ -16,6 +16,12 @@ class FakeADB:
                 "ro.build.fingerprint": "test/build"}.get(name, "")
     def package_state(self, package):
         return self.states.get(package, "absent")
+    def system_packages(self):
+        return set(self.states)
+    def enabled_setting(self, package):
+        return 0 if self.states[package] == "enabled" else 3
+    def restore_setting(self, package, original):
+        self.states[package] = "enabled"
     def set_disabled(self, package):
         self.states[package] = "disabled"
     def restore_state(self, package, original):
@@ -33,7 +39,7 @@ class EngineTests(unittest.TestCase):
             folder, result = apply(adb, ["com.example.promo"], catalog, Path(tmp))
             self.assertEqual(adb.states["com.example.promo"], "disabled")
             self.assertEqual(result["packages"][0]["result"], "disabled")
-            restored = restore(adb, folder / "transaction.json")
+            restored = restore(adb, folder / "transaction.json", [{"id": "com.example.promo", "risk": "low"}])
             self.assertEqual(adb.states["com.example.promo"], "enabled")
             self.assertEqual(restored["packages"][0]["result"], "restored")
 
@@ -49,7 +55,26 @@ class EngineTests(unittest.TestCase):
                               [{"id": "com.example.promo", "risk": "low"}], Path(tmp))
             adb.serial = "OTHER"
             with self.assertRaises(Exception):
-                restore(adb, folder / "transaction.json")
+                restore(adb, folder / "transaction.json", [{"id": "com.example.promo", "risk": "low"}])
+
+    def test_interrupted_transaction(self):
+        import json
+        adb = FakeADB()
+        catalog = [{"id": "com.example.promo", "risk": "low"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, record = apply(adb, ["com.example.promo"], catalog, Path(tmp))
+            record["packages"][0]["result"] = "attempting"
+            path = folder / "transaction.json"
+            path.write_text(json.dumps(record))
+            restore(adb, path, catalog)
+            self.assertEqual(adb.states["com.example.promo"], "enabled")
+
+    def test_non_system_rejected(self):
+        adb = FakeADB()
+        adb.system_packages = lambda: set()
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                apply(adb, ["com.example.promo"], [{"id": "com.example.promo", "risk": "low"}], Path(tmp))
 
 if __name__ == "__main__":
     unittest.main()
