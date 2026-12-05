@@ -1,3 +1,10 @@
+<!-- PERSEOS-BRANDING -->
+<div align="center">
+  <img src="docs/assets/logo.webp"
+       alt="PerseOS Despear ElAndroide"
+       width="680">
+</div>
+
 <div align="center">
 
 # 🐾 PerseOS
