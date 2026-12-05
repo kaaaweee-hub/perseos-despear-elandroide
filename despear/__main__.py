@@ -63,7 +63,7 @@ def main() -> int:
             for entry in record["packages"]:
                 print(entry["id"], entry["result"])
             print("Respaldo:", folder / "transaction.json")
-            return 1 if any(x["result"] == "failed" for x in record["packages"]) else 0
+            return 1 if any(x["result"] in {"failed", "conflict", "pending", "attempting"} for x in record["packages"]) else 0
         if args.command == "restore":
             outcome = restore(adb, args.transaction)
             for entry in outcome["packages"]:
