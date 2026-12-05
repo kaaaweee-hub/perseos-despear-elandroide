@@ -1,109 +1,128 @@
 <div align="center">
 
-<img src="docs/assets/logo.webp" alt="PerseOS Despear ElAndroide" width="440">
+<img src="https://raw.githubusercontent.com/kaaaweee-hub/perseos-despear-elandroide/main/docs/assets/logo.webp" alt="PerseOS — identidad gráfica anterior" width="320">
 
-**Sacándole los peos que los fabricantes le dejan a tu Android.**
+# PerseOS Despear ElAndroide
+
+**Tu Android. Tus decisiones.**
+
+Sacándole los peos que los fabricantes le dejan a tu Android.
 
 ![Alpha](https://img.shields.io/badge/estado-ALPHA-e4a34b?style=flat-square)
-![MIT](https://img.shields.io/badge/licencia-MIT-3DDC84?style=flat-square)
-![Chile](https://img.shields.io/badge/hecho_en-Chile-244c91?style=flat-square)
+![Flutter](https://img.shields.io/badge/UI-Flutter-00CFE8?style=flat-square)
+![Python](https://img.shields.io/badge/motor-Python-3975a5?style=flat-square)
+![MIT](https://img.shields.io/badge/licencia-MIT-78bc91?style=flat-square)
+![Chile](https://img.shields.io/badge/origen-La_Araucanía-173b32?style=flat-square)
 
-[Inicio rápido](#inicio-rápido) · [Manual](docs/manuales/instalacion.md) · [FAQ](docs/manuales/preguntas-frecuentes.md) · [Código Alpha](https://github.com/kaaaweee-hub/perseos-despear-elandroide/tree/feat/alpha-adb-engine)
+[Landing](https://kaaaweee-hub.github.io/perseos-despear-elandroide/) · [Inicio rápido](#inicio-rápido) · [Aplicación gráfica](#aplicación-gráfica) · [Arquitectura](#arquitectura) · [Seguridad](#seguridad)
 
 </div>
 
 ---
 
-## Tu Android. Tus decisiones.
+## Desde Temuco, para tu Android
 
-Herramienta chilena de código abierto para identificar aplicaciones preinstaladas y administrar paquetes Android mediante ADB. Perseo, nuestro pug digital, representa una filosofía simple: **tú eliges qué conservar**.
+Proyecto chileno de código abierto para identificar y administrar software preinstalado mediante ADB, sin root. No es un limpiador de RAM ni promete mejoras automáticas de autonomía.
 
-| Sin root | Sin trucos | Con control |
+| Sin root | Sin trucos | Tú eliges |
 | :---: | :---: | :---: |
-| ADB estándar | Sin cambios arbitrarios de pantalla o energía | Selección explícita de paquetes |
+| ADB estándar | Sin modificar pantalla, animaciones o energía | Selección explícita y registro de cambios |
 
 > [!IMPORTANT]
-> Alpha experimental. Diagnóstico y catálogo comprobados en un Motorola real. Intervención y restauración todavía pendientes de validación física. Usa únicamente diagnóstico en tu teléfono cotidiano.
+> Alpha experimental. El diagnóstico CLI y la clasificación del catálogo se comprobaron en Motorola Edge 40 Neo con Android 15. La nueva interfaz, restauración v2 y compilaciones todavía requieren pruebas. En teléfonos de uso cotidiano utiliza solo diagnóstico. No hay instaladores oficiales.
 
-## Conoce a Perseo
+## Perseo y La Araucanía
 
-<img src="docs/assets/logo.webp" alt="Perseo, mascota oficial" width="180" align="right">
+Perseo es el pug digital del ecosistema PerseOS: regalón, mañoso y con sus canitas. Su asistente contextual está programado con estados de espera, diagnóstico, éxito, advertencia, protección y recuperación. Los tres últimos no implican operaciones automáticas; la interfaz actual es de solo lectura.
 
-Perseo es nuestro pug digital, inspirado en un perrito real de diez años, regalón, mañoso y con sus características canitas. Su identidad visual pertenece al universo retro de PerseOS.
+La identidad visual combina pixel art de 16 bits, minimalismo, azul nocturno, cian neón y verde bosque. Temuco, las araucarias, los lagos y volcanes del sur inspiran los futuros fondos. El nuevo icono aprobado por el propietario dispone de un script de incorporación, pero sus archivos binarios aún no están publicados en el repositorio. La cabecera conserva temporalmente el logo anterior.
 
-En la futura aplicación, Perseo acompañará al usuario con mensajes contextuales:
+## Compatibilidad
 
-| Momento | Mensaje de Perseo |
-|---|---|
-| Diagnóstico | Olfateando los paquetes de tu Android… |
-| Selección | Tú decides qué se queda. |
-| Advertencia | ¡Ojo! Este paquete puede afectar una función que utilizas. |
-| Respaldo | Guardemos el estado antes de cambiar algo. |
-| Restauración | Revisemos qué cambios podemos revertir. |
+| Plataforma | Interfaz | Acceso al dispositivo |
+|---|---|---|
+| macOS | Flutter, pendiente de compilación | Puente Python/ADB de lectura |
+| Windows | Flutter, pendiente de compilación | Puente Python/ADB de lectura |
+| Linux | Flutter, pendiente de compilación | Puente Python/ADB de lectura |
+| Android | Flutter, pendiente de compilación | Adaptador de permisos pendiente |
 
-Estos mensajes son una propuesta de interfaz; el asistente aún no está implementado.
-
-<br clear="all">
+El perfil Motorola es experimental; Samsung, Xiaomi, Pixel y otros fabricantes requieren validación específica. No existe una lista universal de paquetes seguros.
 
 ## Inicio rápido
 
-Requisitos: Git, Python 3.10+, [ADB](https://developer.android.com/tools/releases/platform-tools) y depuración USB autorizada.
+Requisitos: Git, Python 3.10+, [Platform Tools](https://developer.android.com/tools/releases/platform-tools), depuración USB autorizada.
 
 ```bash
-git clone -b feat/alpha-adb-engine https://github.com/kaaaweee-hub/perseos-despear-elandroide.git
+git clone -b feat/flutter-foundation https://github.com/kaaaweee-hub/perseos-despear-elandroide.git
 cd perseos-despear-elandroide
 python3 -m despear devices
 python3 -m despear diagnose
 python3 -m despear list
 ```
 
-<details>
-<summary>Instalar ADB en macOS, Windows o Linux</summary>
+Si hay varios dispositivos, usa `python3 -m despear --serial IDENTIFICADOR list`. Los comandos anteriores son de solo lectura. En Windows usa Python según tu instalación.
 
-- macOS: `brew install android-platform-tools`
-- Windows: descarga Platform Tools y añade su carpeta a PATH; usa `py -3` si corresponde.
-- Linux Mint / Ubuntu: `sudo apt install adb`
+## Aplicación gráfica
 
-[Manual completo](docs/manuales/instalacion.md)
+Prototipo de escritorio en la rama [feat/flutter-foundation](https://github.com/kaaaweee-hub/perseos-despear-elandroide/tree/feat/flutter-foundation). Requiere Flutter y las herramientas nativas correspondientes. Los proyectos nativos todavía deben generarse. Desde la raíz del repositorio, en macOS:
 
-</details>
-
-## Compatibilidad
-
-| Dispositivo | Estado |
-|---|---|
-| Motorola Edge 40 Neo · Android 15 | Diagnóstico y catálogo validados |
-| Otros Motorola | Perfil experimental |
-| Samsung, Xiaomi, Pixel y otros | Pendientes de validación |
-
-## Cómo funciona
-
-```mermaid
-flowchart LR
- A[Conectar] --> B[Diagnosticar] --> C[Consultar catálogo]
- C --> D[Seleccionar y confirmar] --> E[Registrar e intervenir] --> F[Verificar]
+```bash
+export DESPEAR_ROOT="$PWD"
+cd app
+flutter create --platforms=macos,windows,linux,android --project-name despear .
+flutter pub get
+flutter test
+flutter run -d macos
 ```
 
-Las últimas tres etapas son experimentales. No se garantiza una mejora de rendimiento o autonomía.
+Estas instrucciones son experimentales y no han sido verificadas mediante una compilación real. ADB y Python deben estar disponibles en el entorno de ejecución. Android no dispone aún de un adaptador nativo.
 
-## Desarrollo
+## Arquitectura
 
-| Etapa | Estado |
+```mermaid
+flowchart TD
+ A[Flutter: interfaz compartida] --> B[Perseo y diseño visual]
+ A --> C[Puente de lectura]
+ C --> D[Python / ADB]
+ D --> E[Diagnóstico y catálogo JSON]
+ D --> F[Motor de transacciones v2]
+ F --> G[Respaldo y restauración experimental]
+ A -. Adaptador pendiente .-> H[Android nativo]
+```
+
+[Documentación de arquitectura](https://github.com/kaaaweee-hub/perseos-despear-elandroide/blob/feat/flutter-foundation/docs/ARQUITECTURA.md)
+
+## Seguridad
+
+- Selección de paquetes de sistema dentro del catálogo permitido.
+- Registro del intento antes de la intervención, estado original y comprobación posterior.
+- Restauración v2 con comprobación de identidad y estado exacto; respaldos antiguos requieren revisión manual.
+- Recuperación de intentos interrumpidos implementada experimentalmente.
+- Las operaciones simultáneas aún requieren protección adicional.
+- La GUI no permite modificar paquetes. No hay garantía de recuperación total ni de mejora de rendimiento.
+
+## Hoja de ruta · v0.2 Araucanía Alpha
+
+| Componente | Estado |
 |---|---|
-| Motor ADB y catálogo | Implementados |
-| Restauración robusta | Pendiente |
-| Interfaz gráfica con Perseo | Planificada |
-| Perfiles adicionales | Planificados |
-| Instaladores multiplataforma | Planificados |
+| CLI y catálogo inicial | Lectura comprobada en Motorola |
+| Restauración v2 | Código publicado, pruebas pendientes |
+| Flutter y navegación adaptable | Código publicado |
+| Puente ADB de lectura | Integrado, pendiente de ejecución |
+| Perseo contextual | Componente con iconos provisionales |
+| Pruebas CI | Configuradas, resultados por verificar |
+| Icono oficial y paisajes | Integración binaria pendiente |
+| Historial gráfico y bloqueo concurrente | Pendientes |
+| Instaladores y Android nativo | Pendientes |
 
-[Historial](CHANGELOG.md) · [Seguridad](SECURITY.md) · [Contribuir](CONTRIBUTING.md) · [Reportar un problema](https://github.com/kaaaweee-hub/perseos-despear-elandroide/issues)
+## Participa
 
----
+[Reportar problemas](https://github.com/kaaaweee-hub/perseos-despear-elandroide/issues) · [Desarrollo activo](https://github.com/kaaaweee-hub/perseos-despear-elandroide/tree/feat/flutter-foundation) · [Licencia MIT](LICENSE)
+
+No compartas seriales, huellas completas de firmware ni datos personales en los reportes.
 
 <div align="center">
 
-**PerseOS · Tecnología con identidad propia 🇨🇱**
-
-[Licencia MIT](LICENSE)
+**PerseOS · Tecnología con identidad propia · La Araucanía, Chile**
 
 </div>
