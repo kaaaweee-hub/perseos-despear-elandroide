@@ -25,6 +25,26 @@ Herramienta chilena de código abierto para identificar aplicaciones preinstalad
 > [!IMPORTANT]
 > Alpha experimental. Diagnóstico y catálogo comprobados en un Motorola real. Intervención y restauración todavía pendientes de validación física. Usa únicamente diagnóstico en tu teléfono cotidiano.
 
+## Conoce a Perseo
+
+<img src="docs/assets/logo.webp" alt="Perseo, mascota oficial" width="180" align="right">
+
+Perseo es nuestro pug digital, inspirado en un perrito real de diez años, regalón, mañoso y con sus características canitas. Su identidad visual pertenece al universo retro de PerseOS.
+
+En la futura aplicación, Perseo acompañará al usuario con mensajes contextuales:
+
+| Momento | Mensaje de Perseo |
+|---|---|
+| Diagnóstico | Olfateando los paquetes de tu Android… |
+| Selección | Tú decides qué se queda. |
+| Advertencia | ¡Ojo! Este paquete puede afectar una función que utilizas. |
+| Respaldo | Guardemos el estado antes de cambiar algo. |
+| Restauración | Revisemos qué cambios podemos revertir. |
+
+Estos mensajes son una propuesta de interfaz; el asistente aún no está implementado.
+
+<br clear="all">
+
 ## Inicio rápido
 
 Requisitos: Git, Python 3.10+, [ADB](https://developer.android.com/tools/releases/platform-tools) y depuración USB autorizada.
