@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/kaaaweee-hub/perseos-despear-elandroide/main/docs/assets/logo.webp" alt="PerseOS — identidad gráfica anterior" width="320">
+<img src="docs/assets/icon.webp" alt="PerseOS Despear ElAndroide — icono oficial" width="320">
 
 # PerseOS Despear ElAndroide
 
@@ -35,7 +35,7 @@ Proyecto chileno de código abierto para identificar y administrar software prei
 
 Perseo es el pug digital del ecosistema PerseOS: regalón, mañoso y con sus canitas. Su asistente contextual está programado con estados de espera, diagnóstico, éxito, advertencia, protección y recuperación. Los tres últimos no implican operaciones automáticas; la interfaz actual es de solo lectura.
 
-La identidad visual combina pixel art de 16 bits, minimalismo, azul nocturno, cian neón y verde bosque. Temuco, las araucarias, los lagos y volcanes del sur inspiran los futuros fondos. El nuevo icono aprobado por el propietario dispone de un script de incorporación, pero sus archivos binarios aún no están publicados en el repositorio. La cabecera conserva temporalmente el logo anterior.
+La identidad visual combina pixel art de 16 bits, minimalismo, azul nocturno, cian neón y verde bosque. Temuco, las araucarias, los lagos y volcanes del sur inspiran los futuros fondos. El icono oficial de Perseo está publicado en su formato original WebP. Los iconos nativos de los instaladores todavía requieren integración.
 
 ## Compatibilidad
 
