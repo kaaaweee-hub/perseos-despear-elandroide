@@ -42,10 +42,16 @@ def main() -> int:
         catalog = load_profile(info["manufacturer"])
         if args.command == "list":
             enabled = adb.packages()
+            disabled = adb.packages(disabled=True)
             print(f"{info['manufacturer']} {info['model']} · Android {info['android']}")
+            counts = {"ACTIVO": 0, "DESACTIVADO": 0, "AUSENTE": 0}
             for item in catalog:
-                if item["id"] in enabled and item["risk"] == "low":
-                    print(f"{item['id']}\t{item['name']}\t{item['impact']}")
+                package = item["id"]
+                state = "ACTIVO" if package in enabled else "DESACTIVADO" if package in disabled else "AUSENTE"
+                counts[state] += 1
+                print(f"[{state}] {item['name']} ({package})")
+                print(f"  {item['impact']}")
+            print("Resumen:", ", ".join(f"{k}: {v}" for k, v in counts.items()))
             return 0
         if not args.confirm:
             parser.error("Operación modificadora: agrega --confirm tras revisar los paquetes")
