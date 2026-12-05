@@ -1,0 +1,14 @@
+{
+  "manufacturer": "motorola",
+  "version": 1,
+  "profile_status": "experimental",
+  "packages": [
+    {"id": "com.inmobi.installer", "name": "Instalador promocional InMobi", "risk": "low", "impact": "Puede afectar sugerencias o instalaciones promocionales."},
+    {"id": "com.motorola.brapps", "name": "Recomendaciones regionales Motorola", "risk": "low", "impact": "Puede eliminar sugerencias de apps de Motorola."},
+    {"id": "com.motorola.demo", "name": "Modo demostración Motorola", "risk": "low", "impact": "Desactiva funciones de demostración comercial."},
+    {"id": "com.motorola.livewallpaper3", "name": "Fondos animados Motorola", "risk": "low", "impact": "Los fondos animados Motorola dejarán de funcionar."},
+    {"id": "com.motorola.motocare", "name": "Moto Care", "risk": "low", "impact": "Desactiva ayuda y diagnóstico Motorola; posible impacto en soporte."},
+    {"id": "com.motorola.timeweatherwidget", "name": "Widget de reloj y clima Motorola", "risk": "low", "impact": "El widget de fábrica puede dejar de funcionar."},
+    {"id": "com.motorola.mobiledesktop", "name": "Smart Connect", "risk": "low", "impact": "Puede afectar funciones de conexión con PC o pantalla externa."}
+  ]
+}

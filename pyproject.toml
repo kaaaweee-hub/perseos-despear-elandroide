@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perseos-despear-elandroide"
+version = "0.1.0a1"
+description = "Sacándole los peos que los fabricantes le dejan a tu Android."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "PerseOS"}]
+
+[project.scripts]
+despear = "despear.__main__:main"
+
+[tool.setuptools]
+packages = ["despear"]
