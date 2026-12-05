@@ -1,0 +1,24 @@
+name: Flutter validation
+on:
+  push:
+    branches: [feat/flutter-foundation]
+  pull_request:
+    paths: ['app/**', '.github/workflows/flutter.yml']
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
